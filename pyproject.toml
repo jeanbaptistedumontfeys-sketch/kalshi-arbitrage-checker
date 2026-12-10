@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kalshi-arbitrage-checker"
+version = "0.1.0"
+description = "Scan Kalshi's public prices for events whose brackets can be bought for less than they are sure to pay"
+authors = [{ name = "Jean-Baptiste Dumont" }]
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[tool.setuptools]
+packages = ["kalshi_arb"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
