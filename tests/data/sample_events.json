@@ -1,0 +1,354 @@
+{
+ "events": [
+  {
+   "event_ticker": "TEST-FAIR",
+   "series_ticker": "TEST",
+   "title": "Fairly priced event",
+   "mutually_exclusive": true,
+   "collateral_return_type": "MECNET",
+   "markets": [
+    {
+     "ticker": "TEST-FAIR-B1",
+     "event_ticker": "TEST-FAIR",
+     "market_type": "binary",
+     "status": "active",
+     "yes_sub_title": "Low",
+     "yes_bid_dollars": "0.3000",
+     "yes_ask_dollars": "0.3300",
+     "no_bid_dollars": "0.6700",
+     "no_ask_dollars": "0.7000",
+     "yes_bid_size_fp": "100.00",
+     "yes_ask_size_fp": "100.00"
+    },
+    {
+     "ticker": "TEST-FAIR-B2",
+     "event_ticker": "TEST-FAIR",
+     "market_type": "binary",
+     "status": "active",
+     "yes_sub_title": "Mid",
+     "yes_bid_dollars": "0.4000",
+     "yes_ask_dollars": "0.4300",
+     "no_bid_dollars": "0.5700",
+     "no_ask_dollars": "0.6000",
+     "yes_bid_size_fp": "100.00",
+     "yes_ask_size_fp": "100.00"
+    },
+    {
+     "ticker": "TEST-FAIR-B3",
+     "event_ticker": "TEST-FAIR",
+     "market_type": "binary",
+     "status": "active",
+     "yes_sub_title": "High",
+     "yes_bid_dollars": "0.2500",
+     "yes_ask_dollars": "0.2800",
+     "no_bid_dollars": "0.7200",
+     "no_ask_dollars": "0.7500",
+     "yes_bid_size_fp": "100.00",
+     "yes_ask_size_fp": "100.00"
+    }
+   ]
+  },
+  {
+   "event_ticker": "TEST-NOARB",
+   "series_ticker": "TEST",
+   "title": "NO basket that pays after fees",
+   "mutually_exclusive": true,
+   "collateral_return_type": "MECNET",
+   "markets": [
+    {
+     "ticker": "TEST-NOARB-B1",
+     "event_ticker": "TEST-NOARB",
+     "market_type": "binary",
+     "status": "active",
+     "yes_sub_title": "A",
+     "yes_bid_dollars": "0.3500",
+     "yes_ask_dollars": "0.3800",
+     "no_bid_dollars": "0.6200",
+     "no_ask_dollars": "0.6500",
+     "yes_bid_size_fp": "50.00",
+     "yes_ask_size_fp": "50.00"
+    },
+    {
+     "ticker": "TEST-NOARB-B2",
+     "event_ticker": "TEST-NOARB",
+     "market_type": "binary",
+     "status": "active",
+     "yes_sub_title": "B",
+     "yes_bid_dollars": "0.3000",
+     "yes_ask_dollars": "0.3300",
+     "no_bid_dollars": "0.6700",
+     "no_ask_dollars": "0.7000",
+     "yes_bid_size_fp": "80.00",
+     "yes_ask_size_fp": "80.00"
+    },
+    {
+     "ticker": "TEST-NOARB-B3",
+     "event_ticker": "TEST-NOARB",
+     "market_type": "binary",
+     "status": "active",
+     "yes_sub_title": "C",
+     "yes_bid_dollars": "0.2500",
+     "yes_ask_dollars": "0.2800",
+     "no_bid_dollars": "0.7200",
+     "no_ask_dollars": "0.7500",
+     "yes_bid_size_fp": "120.00",
+     "yes_ask_size_fp": "120.00"
+    },
+    {
+     "ticker": "TEST-NOARB-B4",
+     "event_ticker": "TEST-NOARB",
+     "market_type": "binary",
+     "status": "active",
+     "yes_sub_title": "D",
+     "yes_bid_dollars": "0.2000",
+     "yes_ask_dollars": "0.2300",
+     "no_bid_dollars": "0.7700",
+     "no_ask_dollars": "0.8000",
+     "yes_bid_size_fp": "40.00",
+     "yes_ask_size_fp": "40.00"
+    }
+   ]
+  },
+  {
+   "event_ticker": "TEST-THIN",
+   "series_ticker": "TEST",
+   "title": "Edge smaller than the fees",
+   "mutually_exclusive": true,
+   "collateral_return_type": "MECNET",
+   "markets": [
+    {
+     "ticker": "TEST-THIN-B1",
+     "event_ticker": "TEST-THIN",
+     "market_type": "binary",
+     "status": "active",
+     "yes_sub_title": "A",
+     "yes_bid_dollars": "0.3400",
+     "yes_ask_dollars": "0.3600",
+     "no_bid_dollars": "0.6400",
+     "no_ask_dollars": "0.6600",
+     "yes_bid_size_fp": "100.00",
+     "yes_ask_size_fp": "100.00"
+    },
+    {
+     "ticker": "TEST-THIN-B2",
+     "event_ticker": "TEST-THIN",
+     "market_type": "binary",
+     "status": "active",
+     "yes_sub_title": "B",
+     "yes_bid_dollars": "0.3400",
+     "yes_ask_dollars": "0.3600",
+     "no_bid_dollars": "0.6400",
+     "no_ask_dollars": "0.6600",
+     "yes_bid_size_fp": "100.00",
+     "yes_ask_size_fp": "100.00"
+    },
+    {
+     "ticker": "TEST-THIN-B3",
+     "event_ticker": "TEST-THIN",
+     "market_type": "binary",
+     "status": "active",
+     "yes_sub_title": "C",
+     "yes_bid_dollars": "0.3400",
+     "yes_ask_dollars": "0.3600",
+     "no_bid_dollars": "0.6400",
+     "no_ask_dollars": "0.6600",
+     "yes_bid_size_fp": "100.00",
+     "yes_ask_size_fp": "100.00"
+    }
+   ]
+  },
+  {
+   "event_ticker": "TEST-YESCHEAP",
+   "series_ticker": "TEST",
+   "title": "Cheap YES basket",
+   "mutually_exclusive": true,
+   "collateral_return_type": "MECNET",
+   "markets": [
+    {
+     "ticker": "TEST-YESCHEAP-B1",
+     "event_ticker": "TEST-YESCHEAP",
+     "market_type": "binary",
+     "status": "active",
+     "yes_sub_title": "A",
+     "yes_bid_dollars": "0.2700",
+     "yes_ask_dollars": "0.3000",
+     "no_bid_dollars": "0.7000",
+     "no_ask_dollars": "0.7300",
+     "yes_bid_size_fp": "20.00",
+     "yes_ask_size_fp": "20.00"
+    },
+    {
+     "ticker": "TEST-YESCHEAP-B2",
+     "event_ticker": "TEST-YESCHEAP",
+     "market_type": "binary",
+     "status": "active",
+     "yes_sub_title": "B",
+     "yes_bid_dollars": "0.2700",
+     "yes_ask_dollars": "0.3000",
+     "no_bid_dollars": "0.7000",
+     "no_ask_dollars": "0.7300",
+     "yes_bid_size_fp": "25.00",
+     "yes_ask_size_fp": "25.00"
+    },
+    {
+     "ticker": "TEST-YESCHEAP-B3",
+     "event_ticker": "TEST-YESCHEAP",
+     "market_type": "binary",
+     "status": "active",
+     "yes_sub_title": "C",
+     "yes_bid_dollars": "0.2700",
+     "yes_ask_dollars": "0.3000",
+     "no_bid_dollars": "0.7000",
+     "no_ask_dollars": "0.7300",
+     "yes_bid_size_fp": "30.00",
+     "yes_ask_size_fp": "30.00"
+    }
+   ]
+  },
+  {
+   "event_ticker": "TEST-NOTME",
+   "series_ticker": "TEST",
+   "title": "Not mutually exclusive",
+   "mutually_exclusive": false,
+   "collateral_return_type": "",
+   "markets": [
+    {
+     "ticker": "TEST-NOTME-B1",
+     "event_ticker": "TEST-NOTME",
+     "market_type": "binary",
+     "status": "active",
+     "yes_sub_title": "Yes by June",
+     "yes_bid_dollars": "0.6000",
+     "yes_ask_dollars": "0.6200",
+     "no_bid_dollars": "0.3800",
+     "no_ask_dollars": "0.4000",
+     "yes_bid_size_fp": "100.00",
+     "yes_ask_size_fp": "100.00"
+    },
+    {
+     "ticker": "TEST-NOTME-B2",
+     "event_ticker": "TEST-NOTME",
+     "market_type": "binary",
+     "status": "active",
+     "yes_sub_title": "Yes by July",
+     "yes_bid_dollars": "0.6000",
+     "yes_ask_dollars": "0.6200",
+     "no_bid_dollars": "0.3800",
+     "no_ask_dollars": "0.4000",
+     "yes_bid_size_fp": "100.00",
+     "yes_ask_size_fp": "100.00"
+    }
+   ]
+  },
+  {
+   "event_ticker": "TEST-MISSING",
+   "series_ticker": "TEST",
+   "title": "One bracket with no orders",
+   "mutually_exclusive": true,
+   "collateral_return_type": "MECNET",
+   "markets": [
+    {
+     "ticker": "TEST-MISSING-B1",
+     "event_ticker": "TEST-MISSING",
+     "market_type": "binary",
+     "status": "active",
+     "yes_sub_title": "A",
+     "yes_bid_dollars": "0.6000",
+     "yes_ask_dollars": "0.6300",
+     "no_bid_dollars": "0.3700",
+     "no_ask_dollars": "0.4000",
+     "yes_bid_size_fp": "10.00",
+     "yes_ask_size_fp": "10.00"
+    },
+    {
+     "ticker": "TEST-MISSING-B2",
+     "event_ticker": "TEST-MISSING",
+     "market_type": "binary",
+     "status": "active",
+     "yes_sub_title": "B",
+     "yes_bid_dollars": "0.5500",
+     "yes_ask_dollars": "0.5800",
+     "no_bid_dollars": "0.4200",
+     "no_ask_dollars": "0.4500",
+     "yes_bid_size_fp": "10.00",
+     "yes_ask_size_fp": "10.00"
+    },
+    {
+     "ticker": "TEST-MISSING-B3",
+     "event_ticker": "TEST-MISSING",
+     "market_type": "binary",
+     "status": "active",
+     "yes_sub_title": "C",
+     "yes_bid_dollars": "0.0000",
+     "yes_ask_dollars": "1.0000",
+     "no_bid_dollars": "0.0000",
+     "no_ask_dollars": "1.0000",
+     "yes_bid_size_fp": "0.00",
+     "yes_ask_size_fp": "0.00"
+    }
+   ]
+  },
+  {
+   "event_ticker": "TEST-CLOSED",
+   "series_ticker": "TEST",
+   "title": "One bracket closed",
+   "mutually_exclusive": true,
+   "collateral_return_type": "MECNET",
+   "markets": [
+    {
+     "ticker": "TEST-CLOSED-B1",
+     "event_ticker": "TEST-CLOSED",
+     "market_type": "binary",
+     "status": "active",
+     "yes_sub_title": "A",
+     "yes_bid_dollars": "0.3500",
+     "yes_ask_dollars": "0.3800",
+     "no_bid_dollars": "0.6200",
+     "no_ask_dollars": "0.6500",
+     "yes_bid_size_fp": "50.00",
+     "yes_ask_size_fp": "50.00"
+    },
+    {
+     "ticker": "TEST-CLOSED-B2",
+     "event_ticker": "TEST-CLOSED",
+     "market_type": "binary",
+     "status": "active",
+     "yes_sub_title": "B",
+     "yes_bid_dollars": "0.3000",
+     "yes_ask_dollars": "0.3300",
+     "no_bid_dollars": "0.6700",
+     "no_ask_dollars": "0.7000",
+     "yes_bid_size_fp": "80.00",
+     "yes_ask_size_fp": "80.00"
+    },
+    {
+     "ticker": "TEST-CLOSED-B3",
+     "event_ticker": "TEST-CLOSED",
+     "market_type": "binary",
+     "status": "active",
+     "yes_sub_title": "C",
+     "yes_bid_dollars": "0.2500",
+     "yes_ask_dollars": "0.2800",
+     "no_bid_dollars": "0.7200",
+     "no_ask_dollars": "0.7500",
+     "yes_bid_size_fp": "120.00",
+     "yes_ask_size_fp": "120.00"
+    },
+    {
+     "ticker": "TEST-CLOSED-B4",
+     "event_ticker": "TEST-CLOSED",
+     "market_type": "binary",
+     "status": "closed",
+     "yes_sub_title": "D",
+     "yes_bid_dollars": "0.2000",
+     "yes_ask_dollars": "0.2300",
+     "no_bid_dollars": "0.7700",
+     "no_ask_dollars": "0.8000",
+     "yes_bid_size_fp": "40.00",
+     "yes_ask_size_fp": "40.00"
+    }
+   ]
+  }
+ ],
+ "cursor": ""
+}
