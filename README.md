@@ -1,5 +1,7 @@
 # Kalshi arbitrage checker
 
+[![tests](https://github.com/jeanbaptistedumontfeys-sketch/kalshi-arbitrage-checker/actions/workflows/tests.yml/badge.svg)](https://github.com/jeanbaptistedumontfeys-sketch/kalshi-arbitrage-checker/actions/workflows/tests.yml)
+
 A small Python tool that reads Kalshi's public prices and looks for events where you can buy a basket of brackets for less than it is sure to pay back, after fees. It only reads data: no account, no API key, no orders.
 
 ## The idea
@@ -72,7 +74,7 @@ On live data I'd expect it to find nothing most of the time, since gaps like the
 | `kalshi_arb/cli.py` | The `python -m kalshi_arb` command |
 | `tests/` | 30 tests with pytest, on a sample file so they never touch the network |
 
-Run the tests with `pip install pytest` and then `python -m pytest`.
+Run the tests with `pip install pytest` and then `python -m pytest`. GitHub Actions also runs them on every push.
 
 ## Ideas for later
 
