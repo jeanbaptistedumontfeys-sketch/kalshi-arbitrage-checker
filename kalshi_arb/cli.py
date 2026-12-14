@@ -4,15 +4,18 @@
     python -m kalshi_arb --series KXHIGHNY      # only one series
     python -m kalshi_arb --save events.json     # also keep the raw data
     python -m kalshi_arb --file events.json     # re-run on saved data, offline
+    python -m kalshi_arb --log gaps.csv         # append what was found to a CSV
 """
 
 import argparse
 import json
 import sys
 import urllib.error
+from datetime import datetime, timezone
 
 from .api import iter_open_events
 from .arb import scan
+from .log import append_csv
 
 
 def format_table(opportunities):
@@ -47,8 +50,10 @@ def main(argv=None):
     parser.add_argument("--guaranteed-only", action="store_true", help="hide YES baskets that depend on the rules")
     parser.add_argument("--file", help="read events from a saved JSON file instead of the API")
     parser.add_argument("--save", help="write the events that were fetched to this JSON file")
+    parser.add_argument("--log", help="append the baskets found to this CSV file, with the time")
     args = parser.parse_args(argv)
 
+    when = datetime.now(timezone.utc)
     try:
         events = load_events(args)
     except urllib.error.URLError as e:
@@ -62,6 +67,8 @@ def main(argv=None):
     found = scan(events, min_profit=args.min_profit)
     if args.guaranteed_only:
         found = [o for o in found if o.guaranteed]
+    if args.log:
+        append_csv(args.log, found, when)
 
     n_me = sum(1 for e in events if e.get("mutually_exclusive"))
     print(f"Scanned {len(events)} open events ({n_me} mutually exclusive).")

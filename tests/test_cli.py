@@ -30,3 +30,11 @@ def test_save_writes_the_events(tmp_path, capsys):
     out_file = tmp_path / "events.json"
     main(["--file", SAMPLE, "--save", str(out_file)])
     assert len(json.loads(out_file.read_text())["events"]) == 7
+
+
+def test_log_appends_rows(tmp_path, capsys):
+    log = tmp_path / "gaps.csv"
+    main(["--file", SAMPLE, "--log", str(log)])
+    main(["--file", SAMPLE, "--log", str(log), "--guaranteed-only"])
+    lines = log.read_text().splitlines()
+    assert len(lines) == 1 + 3 + 2  # header, first scan (3 baskets), second scan (2 guaranteed)
