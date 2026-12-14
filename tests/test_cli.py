@@ -58,3 +58,20 @@ def test_watch_stops_cleanly_on_ctrl_c(capsys):
 
     assert main(["--file", SAMPLE, "--watch", "1"], sleep=interrupt) == 0
     assert capsys.readouterr().out.splitlines()[-1] == "Stopped."
+
+
+def test_summary_reads_the_log(tmp_path, capsys):
+    log = tmp_path / "gaps.csv"
+    main(["--file", SAMPLE, "--watch", "5", "--rounds", "2", "--log", str(log)], sleep=lambda s: None)
+    capsys.readouterr()
+    assert main(["--summary", str(log)]) == 0
+    out = capsys.readouterr().out
+    assert "minutes open" in out
+    assert "TEST-NOARB" in out and "TEST-YESCHEAP" in out
+
+
+def test_summary_of_an_empty_log(tmp_path, capsys):
+    log = tmp_path / "gaps.csv"
+    log.write_text(",".join(["time_utc", "event_ticker", "basket"]) + "\n")
+    main(["--summary", str(log)])
+    assert "The log is empty." in capsys.readouterr().out

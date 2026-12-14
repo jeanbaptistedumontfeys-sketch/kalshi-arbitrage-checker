@@ -6,6 +6,7 @@
     python -m kalshi_arb --file events.json     # re-run on saved data, offline
     python -m kalshi_arb --log gaps.csv         # append what was found to a CSV
     python -m kalshi_arb --watch 5 --log gaps.csv   # rescan every 5 minutes
+    python -m kalshi_arb --summary gaps.csv     # how long each gap stayed open
 """
 
 import argparse
@@ -17,7 +18,7 @@ from datetime import datetime, timezone
 
 from .api import iter_open_events
 from .arb import scan
-from .log import append_csv
+from .log import append_csv, summarise
 
 
 def format_table(opportunities):
@@ -55,6 +56,7 @@ def build_parser():
     parser.add_argument("--log", help="append the baskets found to this CSV file, with the time")
     parser.add_argument("--watch", type=float, metavar="MINUTES", help="scan again every MINUTES until you press Ctrl+C")
     parser.add_argument("--rounds", type=int, help="with --watch, stop after this many scans")
+    parser.add_argument("--summary", metavar="CSV", help="summarise a log written with --log, then exit")
     return parser
 
 
@@ -81,6 +83,21 @@ def print_report(events, found):
         return
     print(f"{len(found)} basket(s) with positive profit after fees, at the prices shown right now:\n")
     print(format_table(found))
+
+
+def print_summary(path):
+    groups = summarise(path)
+    if not groups:
+        print("The log is empty.")
+        return
+    header = f"{'event':<28} {'basket':<6} {'first seen (UTC)':<17} {'minutes open':>12} {'scans':>6} {'best profit':>11}"
+    print(header)
+    print("-" * len(header))
+    for g in groups:
+        print(
+            f"{g['event_ticker']:<28.28} {g['basket']:<6} {g['first_seen']:%Y-%m-%d %H:%M}  "
+            f"{g['minutes_open']:>12.0f} {g['scans']:>6} {g['best_profit']:>11.2f}"
+        )
 
 
 def watch(args, sleep=time.sleep):
@@ -112,6 +129,9 @@ def watch(args, sleep=time.sleep):
 
 def main(argv=None, sleep=time.sleep):
     args = build_parser().parse_args(argv)
+    if args.summary:
+        print_summary(args.summary)
+        return 0
     if args.watch:
         return watch(args, sleep)
 
