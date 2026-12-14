@@ -38,3 +38,23 @@ def test_log_appends_rows(tmp_path, capsys):
     main(["--file", SAMPLE, "--log", str(log), "--guaranteed-only"])
     lines = log.read_text().splitlines()
     assert len(lines) == 1 + 3 + 2  # header, first scan (3 baskets), second scan (2 guaranteed)
+
+
+def test_watch_scans_several_times(tmp_path, capsys):
+    log = tmp_path / "gaps.csv"
+    sleeps = []
+    code = main(["--file", SAMPLE, "--watch", "5", "--rounds", "3", "--log", str(log)], sleep=sleeps.append)
+    assert code == 0
+    assert sleeps == [300, 300]  # 5 minutes between scans, none after the last one
+    out = capsys.readouterr().out.splitlines()
+    assert len(out) == 3
+    assert all("7 events, 3 basket(s) found, best: TEST-NOARB NO basket, profit 1.79" in line for line in out)
+    assert len(log.read_text().splitlines()) == 1 + 3 * 3
+
+
+def test_watch_stops_cleanly_on_ctrl_c(capsys):
+    def interrupt(seconds):
+        raise KeyboardInterrupt
+
+    assert main(["--file", SAMPLE, "--watch", "1"], sleep=interrupt) == 0
+    assert capsys.readouterr().out.splitlines()[-1] == "Stopped."
