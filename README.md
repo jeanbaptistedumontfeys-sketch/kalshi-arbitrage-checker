@@ -56,6 +56,27 @@ TEST-YESCHEAP                YES       3    0.90      1     20    0.90     1.10 
 
 On live data I'd expect it to find nothing most of the time, since gaps like these are what market makers look for too.
 
+## Watching over time
+
+One scan only tells you about one moment. To see how long gaps last, leave it running and log what it finds:
+
+```
+python -m kalshi_arb --watch 5 --log gaps.csv     # scan every 5 minutes, Ctrl+C to stop
+python -m kalshi_arb --summary gaps.csv           # then see how long each gap stayed open
+```
+
+`--watch` prints one line per scan, and if the API can't be reached for a round it just tries again next time. `--log` adds one row per basket per scan to the CSV, with the time in UTC. `--summary` groups the rows by event and basket:
+
+```
+event                        basket first seen (UTC)  minutes open  scans best profit
+-------------------------------------------------------------------------------------
+TEST-NOARB                   NO     2026-12-14 12:00            10      3        1.79
+TEST-MISSING                 NO     2026-12-14 12:00             0      1        1.15
+TEST-YESCHEAP                YES    2026-12-14 12:00             0      1        1.10
+```
+
+(That's from the test data, logged three times 5 minutes apart with only `TEST-NOARB` still there in the later scans.) "Minutes open" is the time between the first and last scan that saw the gap, so with 5-minute scans anything that lasted less than 5 minutes shows up as 0.
+
 ## Limits
 
 * It only looks at the best price in each market, so the size is capped at the smallest best-price size across the legs. Going deeper into the order book would need the orderbook endpoint.
@@ -71,14 +92,14 @@ On live data I'd expect it to find nothing most of the time, since gaps like the
 | `kalshi_arb/api.py` | Fetches open events with their markets, follows the pagination cursor, parses prices |
 | `kalshi_arb/fees.py` | Kalshi's taker fee, with Decimal so the rounding up is exact |
 | `kalshi_arb/arb.py` | The NO and YES basket checks |
-| `kalshi_arb/cli.py` | The `python -m kalshi_arb` command |
-| `tests/` | 30 tests with pytest, on a sample file so they never touch the network |
+| `kalshi_arb/log.py` | The CSV log and the summary of how long gaps stayed open |
+| `kalshi_arb/cli.py` | The `python -m kalshi_arb` command, including `--watch` |
+| `tests/` | 39 tests with pytest, on a sample file so they never touch the network |
 
 Run the tests with `pip install pytest` and then `python -m pytest`. GitHub Actions also runs them on every push.
 
 ## Ideas for later
 
-* Save a snapshot every few minutes and measure how long gaps stay open.
 * Use the order book to size baskets beyond the best price.
 * Check the YES side against each event's rules automatically.
 
